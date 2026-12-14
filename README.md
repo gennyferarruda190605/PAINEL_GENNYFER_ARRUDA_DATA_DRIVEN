@@ -53,6 +53,12 @@ python app/resumo_partida.py
 python app/perfil_jogador.py
 ```
 
+**API com as rotas para resumo e perfil:**
+
+```
+uvicorn api.main:app --reload
+```
+
 ## Exemplo de entrada e saída
 
 ### **Eventos da partida - Dados Brutos (Dicionário)**
@@ -154,3 +160,50 @@ jogador_perfil = criar_perfil_jogador(3869253, "Neymar")
   "gols": 1
 }
 ```
+
+
+### **API com FastAPI**
+Documentação interativa: <http://127.0.0.1:8000/docs>
+
+**POST /match_summary**
+
+Gera um resumo de uma partida, escrito por uma LLM.
+
+**Entrada:**
+
+```json
+{"id_partida": 3869253}
+```
+
+**Saída (resumida):**
+
+```json
+{"id_partida": 3869253, 
+ "resumo": "O Brasil venceu a Coreia do Sul por 4 a 1..."}
+```
+Partida não encontrada retorna o erro `404`
+
+**POST /player_profile**
+
+Retorna as estatísticas de um jogador em uma partida.
+
+**Entrada:**
+
+```json
+{"id_partida": 3869253, 
+ "nome": "Neymar"}
+```
+
+**Saída:**
+
+```json
+{"nome": "Neymar da Silva Santos Junior", 
+ "time": "Brazil", 
+ "minutos_jogados": 80, 
+ "passes": 46, 
+ "finalizacoes": 3, 
+ "desarmes": 0, 
+ "gols": 1}
+```
+
+Partida ou jogador não encontrado retorna o erro `404`. Dados em formato inválido retornam `422`.
