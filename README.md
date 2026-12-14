@@ -23,17 +23,33 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 pip install -r requirements.txt
 ```
 
+## Configurar a chave da Groq
+
+Crie uma chave em <https://console.groq.com/keys>. Depois crie um arquivo ``.env`` na raiz do projeto:
+
+```
+GROQ_API_KEY=sua_chave
+```
+
 ## Executar
 
 **Rode os comandos de dentro da pasta do projeto.**
 
-**Obter os dados de uma partida:**
+**Obter os dados e eventos principais de uma partida:**
 
 ```
 python app/dados_partida.py
 ```
 
+**Gerar o resumo da partida:**
+
+```
+python app/resumo_partida.py
+```
+
 ## Exemplo de entrada e saída
+
+### **Eventos da partida - Dados Brutos (Dicionário)**
 
 **Entrada:** ID da partida `3869253` (Brasil x Coreia do Sul, Copa do Mundo 2022)
 
@@ -59,3 +75,52 @@ dados = obter_dados_partida(3869253)
     }
 }
 ```
+
+### **Eventos principais**
+
+**Entrada:** ID da partida `3869253` (Brasil x Coreia do Sul, Copa do Mundo 2022)
+
+```python
+texto = buscar_eventos_principais(3869253)
+```
+
+**Saída:**
+
+```
+Quantidade de eventos: 4046
+Placar: {'Brazil': 4, 'South Korea': 1}
+1' Impedimento de Gue-Sung Cho (South Korea)
+5' Impedimento de Heung-Min Son (South Korea)
+6' Impedimento de Gue-Sung Cho (South Korea)
+7' Gol de Vinícius José Paixão de Oliveira Júnior (Brazil)
+13' Gol de Neymar da Silva Santos Junior (Brazil)
+29' Assistência de Thiago Emiliano da Silva (Brazil)
+29' Gol de Richarlison de Andrade (Brazil)
+36' Assistência de Vinícius José Paixão de Oliveira Júnior (Brazil)
+36' Gol de Lucas Tolentino Coelho de Lima (Brazil)
+44' Yellow Card para Woo-Young Jung (South Korea)
+68' Impedimento de Gue-Sung Cho (South Korea)
+76' Gol de Seung-Ho Paik (South Korea)
+80' Impedimento de Gue-Sung Cho (South Korea)
+```
+
+### **Sumarização com LLM**
+
+**Entrada:** ID da partida `3869253` (Brasil x Coreia do Sul, Copa do Mundo 2022)
+
+```python
+resumo = resumir_partida(3869253)
+```
+
+**Saída:**
+
+```
+O Brasil venceu a Coreia do Sul por 4 a 1, em um duelo marcado por várias infrações e um gol decisivo. O primeiro gol veio aos 7 minutos, quando Vinícius José Paixão de Oliveira Júnior marcou para o time brasileiro. 
+No 13º minuto, Neymar da Silva Santos Junior ampliou a vantagem, seguido de um assistente de Thiago Emiliano da Silva que culminou no gol de Richarlison de Andrade aos 29 minutos. 
+Lucas Tolentino Coelho de Lima completou a sequência de gols aos 36 minutos, com assistência de Vinícius José Paixão de Oliveira Júnior.  
+
+A partida também contou com cinco impedimentos, todos cometidos pela Coreia do Sul, e um cartão amarelo para Woo-Young Jung aos 44 minutos. 
+O único gol da Coreia do Sul veio aos 76 minutos, quando Seung-Ho Paik marcou, mas não foi suficiente para mudar o resultado. A partida terminou com o placar final de 4 a 1 a favor do Brasil.
+```
+
+A resposta da LLM pode variar a cada execução.
