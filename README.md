@@ -59,13 +59,20 @@ python app/perfil_jogador.py
 uvicorn api.main:app --reload
 ```
 
-**Narração personalizada**
+**Narração personalizada:**
 
 ```
 python app/narracao_personalizada.py
 ```
 
 Estilos: `formal`, `humoristico` e `tecnico`. Também disponível em `POST /match_narration`.
+
+
+**Interface com Streamlit:**
+
+```
+python -m streamlit run app/pagina.py
+```
 
 
 ## Exemplo de entrada e saída

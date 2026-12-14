@@ -65,9 +65,11 @@ def buscar_eventos_principais(id_partida: int):
         if cartao:
             eventos_principais.append(f"{minuto}' {cartao['name']} para {jogador} ({time})")
 
-    linhas = [f"Placar: {placar}"]
+    time1, time2 = placar
+    linhas = [f"Placar: {time1} {placar[time1]} x {placar[time2]} {time2}"]
     if penaltis:
-        linhas.append(f"Disputa de pênaltis: {penaltis}")
+        linhas.append(f"Disputa de pênaltis: {time1} {penaltis.get(time1, 0)} x {penaltis.get(time2, 0)} {time2}")
+
     linhas += eventos_principais
 
     return "\n".join(linhas)
