@@ -47,6 +47,12 @@ python app/dados_partida.py
 python app/resumo_partida.py
 ```
 
+**Perfil de um Jogador:**
+
+```
+python app/perfil_jogador.py
+```
+
 ## Exemplo de entrada e saída
 
 ### **Eventos da partida - Dados Brutos (Dicionário)**
@@ -124,3 +130,27 @@ O único gol da Coreia do Sul veio aos 76 minutos, quando Seung-Ho Paik marcou, 
 ```
 
 A resposta da LLM pode variar a cada execução.
+
+
+### **Perfil de jogador**
+
+
+**Entrada:** ID da partida `3869253` (Brasil x Coreia do Sul, Copa do Mundo 2022) e nome do Jogador `Neymar`
+
+```python
+jogador_perfil = criar_perfil_jogador(3869253, "Neymar")
+```
+
+**Saída:**
+
+```json
+{
+  "nome": "Neymar da Silva Santos Junior",
+  "time": "Brazil",
+  "minutos_jogados": 80,
+  "passes": 46,
+  "finalizacoes": 3,
+  "desarmes": 0,
+  "gols": 1
+}
+```
