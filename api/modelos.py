@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import Literal
 
 class ResumoEntrada(BaseModel):
     id_partida: int
@@ -22,3 +23,14 @@ class PerfilSaida(BaseModel):
     finalizacoes: int
     desarmes: int
     gols: int
+
+
+class NarracaoEntrada(BaseModel):
+    id_partida: int
+    estilo: Literal["formal", "humoristico", "tecnico"]
+
+
+class NarracaoSaida(BaseModel):
+    id_partida: int
+    estilo: str
+    narracao: str

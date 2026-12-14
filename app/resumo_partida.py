@@ -5,6 +5,18 @@ from dados_partida import buscar_eventos_principais
 
 load_dotenv()
 
+def carregar_modelo(temperatura: float = 0):
+    """Cria o modelo de linguagem da Groq."""
+    return ChatOpenAI(
+        model="openai/gpt-oss-20b",
+        api_key=os.environ["GROQ_API_KEY"],
+        base_url="https://api.groq.com/openai/v1",
+        temperature=temperatura,
+        use_responses_api=False,
+        reasoning_effort="low",
+        max_tokens=4000
+    )
+
 def resumir_partida(id_partida: int):
     """Retorna um resumo da partida escrito pela LLM."""
 
@@ -12,16 +24,8 @@ def resumir_partida(id_partida: int):
     if eventos is None:
         return None
 
-    modelo = ChatOpenAI(
-        model="openai/gpt-oss-20b",
-        api_key=os.environ["GROQ_API_KEY"],
-        base_url="https://api.groq.com/openai/v1",
-        temperature=0,
-        use_responses_api=False,
-        reasoning_effort="low",
-        max_tokens=4096,
-    )
-
+    modelo = carregar_modelo()
+    
     # Mudei os prompts durante os testes, em alguns casos, devolvia a lista de todos os dados e inventava números de alguns eventos
     resposta = modelo.invoke(
         f"""

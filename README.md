@@ -53,11 +53,20 @@ python app/resumo_partida.py
 python app/perfil_jogador.py
 ```
 
-**API com as rotas para resumo e perfil:**
+**API com as FastAPI:**
 
 ```
 uvicorn api.main:app --reload
 ```
+
+**Narração personalizada**
+
+```
+python app/narracao_personalizada.py
+```
+
+Estilos: `formal`, `humoristico` e `tecnico`. Também disponível em `POST /match_narration`.
+
 
 ## Exemplo de entrada e saída
 
@@ -172,14 +181,18 @@ Gera um resumo de uma partida, escrito por uma LLM.
 **Entrada:**
 
 ```json
-{"id_partida": 3869253}
+{
+ "id_partida": 3869253
+ }
 ```
 
 **Saída (resumida):**
 
 ```json
-{"id_partida": 3869253, 
- "resumo": "O Brasil venceu a Coreia do Sul por 4 a 1..."}
+{
+ "id_partida": 3869253, 
+ "resumo": "O Brasil venceu a Coreia do Sul por 4 a 1..."
+ }
 ```
 Partida não encontrada retorna o erro `404`
 
@@ -190,20 +203,47 @@ Retorna as estatísticas de um jogador em uma partida.
 **Entrada:**
 
 ```json
-{"id_partida": 3869253, 
- "nome": "Neymar"}
+{
+ "id_partida": 3869253, 
+ "nome": "Neymar"
+ }
 ```
 
 **Saída:**
 
 ```json
-{"nome": "Neymar da Silva Santos Junior", 
+{
+ "nome": "Neymar da Silva Santos Junior", 
  "time": "Brazil", 
  "minutos_jogados": 80, 
  "passes": 46, 
  "finalizacoes": 3, 
  "desarmes": 0, 
- "gols": 1}
+ "gols": 1
+ }
 ```
 
 Partida ou jogador não encontrado retorna o erro `404`. Dados em formato inválido retornam `422`.
+
+**POST /match_narration**
+
+Narra a partida no estilo escolhido. Estilos: `formal`, `humoristico` e `tecnico`.
+
+**Entrada:**
+
+```json
+{
+ "id_partida": 3869253, 
+ "estilo": "humoristico"
+ }
+```
+
+**Saída (resumida):**
+
+```json
+{
+  "id_partida": 3869253,
+  "estilo": "humoristico",
+  "narracao": "No primeiro minuto, o juiz já dá o toque de “não, não, não” ao Gue‑Sung Cho, que tenta a clássica “impedimento de fim de semana” e fica mais enrolado que a linha de chegada de um piquenique..."
+}
+```
