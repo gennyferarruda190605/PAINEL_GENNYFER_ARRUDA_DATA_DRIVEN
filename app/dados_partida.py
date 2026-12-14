@@ -15,7 +15,7 @@ def obter_dados_partida(id_partida: int):
 def buscar_eventos_principais(id_partida: int):
     """Retorna um texto com o placar e os eventos principais da partida.
 
-    Inclui gols, assistências, cartões, impedimentos. 
+    Inclui gols, assistências, cartões e impedimentos. 
     Retorna None se a partida não for encontrada."""
      
     dados = obter_dados_partida(id_partida)

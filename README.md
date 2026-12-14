@@ -74,6 +74,12 @@ Estilos: `formal`, `humoristico` e `tecnico`. Também disponível em `POST /matc
 python -m streamlit run app/pagina.py
 ```
 
+**Agente ReAct com LangChain:**
+
+```
+python app/agente.py
+```
+
 
 ## Exemplo de entrada e saída
 
@@ -177,6 +183,23 @@ jogador_perfil = criar_perfil_jogador(3869253, "Neymar")
 }
 ```
 
+### **Agente ReAct com LangChain**
+
+**Entrada:** Quem deu mais passes na partida?
+
+**Saída:**
+
+```
+O jogador que realizou mais passes na partida (id 3869253) foi **Thiago Emiliano da Silva**, com **86 passes**.
+```
+
+**Entrada:** Qual jogador teve mais finalizações no primeiro tempo?
+
+**Saída:**
+
+```
+No primeiro tempo, Neymar da Silva Santos Junior e Hee‑Chan Hwang foram os jogadores que tiveram mais finalizações, ambos com **3** cada
+```
 
 ### **API com FastAPI**
 Documentação interativa: <http://127.0.0.1:8000/docs>
