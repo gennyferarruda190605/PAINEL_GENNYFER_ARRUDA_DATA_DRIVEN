@@ -9,6 +9,19 @@ O projeto consiste em criar uma aplicação de análise de partidas de futebol q
 - FastAPI + LLM: Criação de uma API para geração de perfis de jogadores, sumarização e narrativas.
 - Streamlit + LangChain (ReAct Agent + Tools): Uma interface interativa e poderosa para explorar os mesmos dados.
 
+
+## Funcionalidades
+
+- **Dados da partida:** Busca os eventos da StatsBomb a partir do ID.
+- **Eventos principais:** Placar, gols, assistências, cartões, impedimentos e disputa de pênaltis.
+- **Sumarização:** Resumo da partida em texto, escrito por uma LLM.
+- **Narração personalizada:** Nos estilos formal, humorístico e técnico.
+- **Perfil do jogador:** Minutos jogados, passes, finalizações, desarmes e gols.
+- **API com FastAPI:** Endpoints de resumo, narração e perfil do jogador, com validação por Pydantic.
+- **Interface com Streamlit:** Filtro de eventos, gráficos e comparação entre times e jogadores.
+- **Agente ReAct com LangChain:** Responde perguntas sobre a partida consultando os dados.
+
+
 ## Criar e ativar ambiente virtual
 
 ```
@@ -72,7 +85,7 @@ Estilos: `formal`, `humoristico` e `tecnico`. Também disponível em `POST /matc
 ```
 python -m streamlit run app/pagina.py
 ```
-A página tem três abas: Eventos da partida (filtro de eventos, comparação entre os times e resumo), Perfil do jogador (estatísticas e gráfico) e Comparar jogadores (gráfico e tabela).
+A página tem quatro abas: Eventos da partida (filtro, comparação entre os times, narração e resumo), Perfil do jogador, Comparar jogadores e Agente (perguntas sobre a partida).
 
 **Agente ReAct com LangChain:**
 

@@ -3,6 +3,8 @@ import streamlit as st
 from dados_partida import buscar_eventos_principais, obter_dados_partida
 from perfil_jogador import criar_perfil_jogador
 from resumo_partida import resumir_partida
+from narracao_personalizada import narrar_partida
+from agente import perguntar_agente
 
 st.set_page_config(page_title="Análise de Futebol", layout="wide")
 st.title("⚽ Análise de Partidas de Futebol")
@@ -17,7 +19,7 @@ if dados is None:
     st.stop()
 
 
-tab1, tab2, tab3 = st.tabs(["Eventos partida📋", "Perfil Jogador👤", "Comparar Jogadores👥"])
+tab1, tab2, tab3, tab4 = st.tabs(["Eventos partida📋", "Perfil Jogador👤", "Comparar Jogadores👥", "Agente🤖"])
 
 with tab1:
     # Principais eventos
@@ -46,6 +48,7 @@ with tab1:
     filtro = st.selectbox("Filtrar eventos", list(filtros))
     st.dataframe(df_eventos[df_eventos["Evento"].str.contains(filtros[filtro])], hide_index=True)
     st.divider()
+
 
     # Comparação entre os times
     st.header("Comparação dos times 📊")
@@ -76,7 +79,21 @@ with tab1:
     grafico1, grafico2 = st.columns([2, 1])
     grafico1.bar_chart(df_times.drop("Passes"), stack=False)
     grafico2.bar_chart(df_times.loc[["Passes"]], stack=False)
-    st.dataframe(df_times)
+    st.divider()
+
+
+    # Narração personalizada
+    st.header("Narração da partida 🎙️")
+    estilos = {"Formal": "formal", "Humorístico": "humoristico", "Técnico": "tecnico"}
+    estilo = st.selectbox("Estilo da narração", list(estilos))
+    chave_narracao = f"narracao_{id_partida}_{estilo}"
+
+    if st.button("Gerar narração"):
+        with st.spinner("Gerando a narração..."):
+            st.session_state[chave_narracao] = narrar_partida(id_partida, estilos[estilo])
+
+    if chave_narracao in st.session_state:
+        st.write(st.session_state[chave_narracao])
     st.divider()
 
 
@@ -140,3 +157,15 @@ with tab3:
             comparacao = pd.DataFrame([perfil1, perfil2]).set_index("nome")
             st.bar_chart(comparacao[["passes", "finalizacoes", "desarmes", "gols"]].T, stack=False)
             st.dataframe(comparacao)
+
+
+
+with tab4:
+
+    # Agente ReAct
+    st.header("Pergunte sobre a partida 🤖")
+    pergunta = st.text_input("Pergunta", placeholder="Quem deu mais passes na partida?")
+
+    if st.button("Perguntar") and pergunta:
+        with st.spinner("O agente está consultando os dados..."):
+            st.write(perguntar_agente(id_partida, pergunta))
