@@ -67,12 +67,12 @@ python app/narracao_personalizada.py
 
 Estilos: `formal`, `humoristico` e `tecnico`. Também disponível em `POST /match_narration`.
 
-
 **Interface com Streamlit:**
 
 ```
 python -m streamlit run app/pagina.py
 ```
+A página tem três abas: Eventos da partida (filtro de eventos, comparação entre os times e resumo), Perfil do jogador (estatísticas e gráfico) e Comparar jogadores (gráfico e tabela).
 
 **Agente ReAct com LangChain:**
 
